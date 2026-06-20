@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>English A1-A2 Trainer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">EN</div>
+          <div>
+            <h1>English Trainer</h1>
+            <p>A1 та A2</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Основні розділи">
+          <button class="nav-btn active" data-view="learn">Уроки</button>
+          <button class="nav-btn" data-view="flashcards">Картки</button>
+          <button class="nav-btn" data-view="stats">Статистика</button>
+        </nav>
+
+        <div class="level-switch" aria-label="Рівень">
+          <button class="level-btn active" data-level="A1">A1</button>
+          <button class="level-btn" data-level="A2">A2</button>
+        </div>
+
+        <div class="lesson-list" id="lessonList"></div>
+      </aside>
+
+      <main class="content">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow" id="levelLabel">Рівень A1</p>
+            <h2 id="lessonTitle">Greetings and Farewells</h2>
+          </div>
+          <div class="score-strip">
+            <div>
+              <span id="overallAccuracy">0%</span>
+              <small>правильно</small>
+            </div>
+            <div>
+              <span id="streakDays">0</span>
+              <small>серія</small>
+            </div>
+            <div>
+              <span id="ratingLabel">Starter</span>
+              <small>рейтинг</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="view active" id="learnView">
+          <div class="lesson-hero">
+            <div>
+              <h3 id="lessonHeading">Тема уроку</h3>
+              <p id="lessonExplanation"></p>
+            </div>
+            <div class="lesson-progress">
+              <div class="ring" id="lessonRing">0%</div>
+              <p>Прогрес теми</p>
+            </div>
+          </div>
+
+          <section class="study-block" id="studyBlock" aria-label="Що сьогодні вивчаємо"></section>
+
+          <div class="section-tabs" aria-label="Тип вправ">
+            <button class="section-btn active" data-section="quiz">15 тестів</button>
+            <button class="section-btn" data-section="fill">10 вставок</button>
+            <button class="section-btn" data-section="translate">10 перекладів</button>
+            <button class="section-btn" data-section="build">5 речень</button>
+          </div>
+
+          <div id="exercisePanel" class="exercise-panel"></div>
+        </section>
+
+        <section class="view" id="flashcardsView">
+          <div class="tool-header">
+            <div>
+              <h3>Flashcards</h3>
+              <p>Слова, переклад, приклади та проста вимова для кожної теми.</p>
+            </div>
+            <button class="primary-btn" id="shuffleCards">Перемішати</button>
+          </div>
+          <div class="cards-grid" id="flashcardsGrid"></div>
+        </section>
+
+        <section class="view" id="statsView">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span id="statCompleted">0</span>
+              <p>завершено тем</p>
+            </article>
+            <article class="stat-card">
+              <span id="statAnswered">0</span>
+              <p>відповідей перевірено</p>
+            </article>
+            <article class="stat-card">
+              <span id="statCorrect">0</span>
+              <p>правильних відповідей</p>
+            </article>
+            <article class="stat-card">
+              <span id="statStreak">0</span>
+              <p>днів навчання поспіль</p>
+            </article>
+          </div>
+          <div class="achievements" id="achievements"></div>
+          <div class="topic-progress" id="topicProgress"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="exerciseTemplate">
+      <article class="exercise-card">
+        <div class="exercise-top">
+          <span class="exercise-index"></span>
+          <span class="exercise-type"></span>
+        </div>
+        <h4 class="exercise-question"></h4>
+        <div class="exercise-body"></div>
+        <p class="feedback"></p>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
