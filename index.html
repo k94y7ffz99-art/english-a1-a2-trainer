@@ -19,7 +19,9 @@
 
         <nav class="nav-tabs" aria-label="Основні розділи">
           <button class="nav-btn active" data-view="learn">Уроки</button>
+          <button class="nav-btn" data-view="lessonMode">Режим уроку</button>
           <button class="nav-btn" data-view="flashcards">Картки</button>
+          <button class="nav-btn" data-view="speaking">Speaking</button>
           <button class="nav-btn" data-view="stats">Статистика</button>
         </nav>
 
@@ -77,6 +79,10 @@
           <div id="exercisePanel" class="exercise-panel"></div>
         </section>
 
+        <section class="view" id="lessonModeView">
+          <div id="lessonModePanel" class="lesson-mode-panel"></div>
+        </section>
+
         <section class="view" id="flashcardsView">
           <div class="tool-header">
             <div>
@@ -86,6 +92,37 @@
             <button class="primary-btn" id="shuffleCards">Перемішати</button>
           </div>
           <div class="cards-grid" id="flashcardsGrid"></div>
+        </section>
+
+        <section class="view" id="speakingView">
+          <div class="speaking-panel">
+            <div class="tool-header">
+              <div>
+                <h3>Speaking</h3>
+                <p>Тренуй короткі діалоги голосом. Усе працює в браузері без OpenAI API.</p>
+              </div>
+              <button class="primary-btn" id="speakQuestionBtn">🔊 Слухати питання</button>
+            </div>
+            <div class="scenario-grid" id="scenarioGrid"></div>
+            <article class="conversation-card">
+              <p class="eyebrow" id="scenarioLabel">Introduce yourself</p>
+              <h3 id="botQuestion">What is your name?</h3>
+              <div class="answer-row">
+                <button class="start-btn" id="startMicBtn">🎤 Відповісти голосом</button>
+                <button class="listen-btn" id="repeatAfterBotBtn">🎤 Повторити за диктором</button>
+              </div>
+              <div class="speech-result">
+                <strong>Розпізнаний текст</strong>
+                <p id="recognizedText">Натисни кнопку мікрофона і скажи відповідь англійською.</p>
+              </div>
+              <div class="speech-score">
+                <span id="speakingScore">0</span>
+                <p>оцінка / 100</p>
+              </div>
+              <p class="feedback" id="speakingFeedback">Бот поставить питання і допоможе виправити відповідь.</p>
+              <button class="primary-btn" id="nextSpeakingQuestion">Наступне питання</button>
+            </article>
+          </div>
         </section>
 
         <section class="view" id="statsView">
